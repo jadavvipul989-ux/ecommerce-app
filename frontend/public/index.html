@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#5c4f57" />
+    <meta name="description" content="Nexiva - Curated collections for the discerning shopper" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <title>Nexiva</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'DM Sans', sans-serif; background: #fdf6ee; }
+      #root { min-height: 100vh; }
+      #initial-loader {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #5c4f57 0%, #9b6670 100%); z-index: 9999;
+      }
+      #initial-loader .spinner {
+        width: 48px; height: 48px; border: 4px solid rgba(245,221,176,0.3);
+        border-top-color: #f5ddb0; border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      #initial-loader p {
+        margin-top: 16px; font-size: 22px; font-weight: 700; color: #f5ddb0;
+        font-family: 'Playfair Display', serif; letter-spacing: 1px;
+      }
+      #initial-loader span { color: rgba(245,221,176,0.6); font-size: 12px; margin-top: 6px; font-family: 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run Nexiva.</noscript>
+    <div id="initial-loader">
+      <div class="spinner"></div>
+      <p>✦ Nexiva</p>
+      <span>Loading...</span>
+    </div>
+    <div id="root"></div>
+    <script>
+      var observer = new MutationObserver(function() {
+        var root = document.getElementById('root');
+        if (root && root.children.length > 0) {
+          var loader = document.getElementById('initial-loader');
+          if (loader) { loader.style.opacity = '0'; loader.style.transition = 'opacity 0.4s'; setTimeout(function(){ loader.style.display = 'none'; }, 400); }
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.getElementById('root'), { childList: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "ecommerce-mern",
+  "version": "1.0.0",
+  "description": "Full-Stack MERN E-Commerce Application",
+  "scripts": {
+    "backend":     "npm run dev --prefix backend",
+    "frontend":    "npm start --prefix frontend",
+    "dev":         "concurrently --kill-others-on-fail \"npm run backend\" \"npm run frontend\"",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

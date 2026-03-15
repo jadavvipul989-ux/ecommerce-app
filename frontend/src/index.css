@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --nexiva-dark:   #5c4f57;
+  --nexiva-muted:  #9b8891;
+  --nexiva-rose:   #9b6670;
+  --nexiva-salmon: #e09080;
+  --nexiva-cream:  #f5ddb0;
+  --nexiva-light:  #fdf6ee;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fdf6ee] text-[#5c4f57] antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--nexiva-dark);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#9b6670] hover:bg-[#5c4f57] text-white font-semibold py-2 px-5 rounded-full transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-[#f5ddb0] hover:bg-[#e09080] text-[#5c4f57] font-semibold py-2 px-5 rounded-full transition-all duration-200 shadow-sm;
+  }
+  .btn-danger {
+    @apply bg-[#9b6670] hover:bg-[#5c4f57] text-white font-semibold py-2 px-4 rounded-full transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full border border-[#9b8891] rounded-xl px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-[#e09080] focus:border-transparent transition text-[#5c4f57] placeholder-[#9b8891];
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-[#f5ddb0] overflow-hidden;
+  }
+  .badge-success {
+    @apply inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-[#f5ddb0] text-[#5c4f57];
+  }
+  .badge-danger {
+    @apply inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-[#e09080] text-white;
+  }
+  .nexiva-gradient {
+    background: linear-gradient(135deg, var(--nexiva-dark) 0%, var(--nexiva-rose) 50%, var(--nexiva-salmon) 100%);
+  }
+}
